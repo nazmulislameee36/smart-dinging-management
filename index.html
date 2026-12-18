@@ -1,63 +1,389 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Smart Dining | Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
 <style>
-:root{--p:#0d3b66;--p2:#145da0;--g:#20854f;--r:#c0392b;--o:#e58e26;--bg:#f4f7fb;--b:#dce5ee;--t:#202936;--m:#6b7280}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--t)}button,input,select{font:inherit}button{border:0;cursor:pointer}.hidden{display:none!important}
-.wrap{max-width:1180px;margin:auto;padding:16px}.top{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}.topin{max-width:1180px;margin:auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:21px;font-weight:900}.sub{font-size:11px;opacity:.8}.pill{padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.15);color:#fff}
-.card{background:#fff;border:1px solid var(--b);border-radius:15px;padding:18px;box-shadow:0 7px 22px rgba(13,59,102,.07)}.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}@media(max-width:550px){.g4{grid-template-columns:1fr}}
-h1,h2,h3{margin-top:0}.muted{font-size:12px;color:var(--m)}label{display:block;font-size:12px;font-weight:800;margin:10px 0 5px}input,select{width:100%;padding:10px;border:1px solid var(--b);border-radius:9px;background:#fff}.btn{padding:10px 13px;border-radius:9px;font-weight:800}.primary{background:var(--p2);color:#fff}.success{background:var(--g);color:#fff}.danger{background:var(--r);color:#fff}.light{background:#edf3f8;color:#304155}.warning{background:var(--o);color:#fff}.notice{margin-top:10px;padding:10px 12px;border-radius:9px;font-size:12px;font-weight:700}.info{background:#eef5ff;color:var(--p2)}.ok{background:#e9f8ef;color:#1d6f46}.err{background:#fdecec;color:#a52e24}
-.auth{min-height:100vh;display:grid;place-items:center;padding:18px}.authbox{width:min(520px,100%)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.row2{grid-template-columns:1fr}}
-.profile{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pi{background:#f8fbfe;border:1px solid var(--b);border-radius:11px;padding:10px}.pi span{display:block;color:var(--m);font-size:10px}.pi strong{font-size:13px;word-break:break-word}@media(max-width:800px){.profile{grid-template-columns:repeat(2,1fr)}}@media(max-width:500px){.profile{grid-template-columns:1fr}}
-.stat{padding:14px;border:1px solid var(--b);border-radius:13px;background:#fff}.stat small{color:var(--m)}.stat b{display:block;font-size:23px;margin-top:3px}
-.meal{border-top:4px solid var(--p2)}.mealhead{display:flex;justify-content:space-between;gap:10px}.price{font-size:22px;font-weight:900;margin:10px 0}.state{font-size:11px;font-weight:900}.off{color:var(--m)}.due{color:var(--o)}.paid{color:var(--g)}.cons{color:var(--p2)}
-.switch{position:relative;width:54px;height:30px;display:inline-block}.switch input{display:none}.slider{position:absolute;inset:0;border-radius:99px;background:#cfd6de}.slider:before{content:"";position:absolute;width:22px;height:22px;left:4px;top:4px;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:var(--g)}.switch input:checked+.slider:before{transform:translateX(24px)}
-.badge{display:inline-block;padding:4px 7px;border-radius:999px;font-size:10px;font-weight:900}.approved{background:#e9f8ef;color:#1d6f46}.rejected{background:#fdecec;color:#a52e24}.pending{background:#fff1d8;color:#9b5a00}.month-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.month-action{font-size:11px;padding:7px 9px;min-width:104px}.month-status{font-weight:900;font-size:10px;display:block;margin-bottom:5px}.month-row-today{background:#f3f8ff}.deadline{border-left:4px solid var(--o)}.month-table{min-width:960px}.month-table td{vertical-align:top;min-width:205px}.month-table .daycell{min-width:125px}.refundtext{font-size:10px;color:var(--m);margin-top:5px}.sectionhead{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap}.month-stat-grid{grid-template-columns:repeat(4,1fr)}@media(max-width:700px){.month-stat-grid{grid-template-columns:repeat(2,1fr)}}.tbl{overflow:auto}table{width:100%;min-width:760px;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--b);font-size:11px;text-align:left}th{background:#f7fafc}.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:grid;place-items:center;padding:15px;z-index:10}.modalbox{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;padding:18px}
-@media print{.no-print{display:none!important}.month-table{min-width:0;font-size:9px}}
+:root{
+  --p:#0b2a47;--p2:#1560b0;--p3:#e8f1fb;--y:#f4b942;
+  --g:#1a7f4b;--g2:#e5f5ec;--r:#c0352b;--r2:#fdeceb;--o:#a85806;--o2:#fff2dc;--v:#5546b8;--v2:#eeecfb;
+  --bg:#f3f6fa;--b:#dfe6ee;--b2:#edf1f6;--m:#5c6b7d;--t:#16222f;--sh:0 1px 2px rgba(11,42,71,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Figtree,'Noto Sans Bengali','Segoe UI',system-ui,sans-serif;font-size:14px;line-height:1.5;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{border:0;cursor:pointer}
+:focus-visible{outline:3px solid rgba(21,96,176,.45);outline-offset:2px}
+.hidden{display:none!important}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.muted{font-size:13px;color:var(--m)}
+.gap{margin-top:18px}
+
+/* Brand */
+.brandrow{display:flex;align-items:center;gap:12px;min-width:0}
+.brandrow>div{min-width:0}
+.logo{width:40px;height:40px;border-radius:11px;background:var(--y);color:var(--p);display:grid;place-items:center;flex:none}
+.brand{font-size:17px;font-weight:700;line-height:1.2}
+.sub{font-size:12px;color:#b9cbdd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Sign in */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;background:#fff}
+.hero{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--p);color:#fff;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.hero>*{position:relative}
+.hero .plate{position:absolute;right:-190px;top:50%;width:620px;height:620px;margin-top:-400px;color:#fff}
+.herotext h2{font-size:42px;line-height:1.1;letter-spacing:-.025em;max-width:10em;text-wrap:balance}
+.herotext ul{list-style:none;padding:0;margin-top:24px;display:grid;gap:12px;font-size:15px;color:#d3dfea}
+.herotext li{display:flex;gap:12px;align-items:center}
+.herotext .i{color:var(--y)}
+.authpane{display:grid;place-items:center;padding:40px 32px}
+.authbox{width:min(430px,100%)}
+.authbox .btn{width:100%;min-height:48px;margin-top:20px}
+.authbox .btn.light{margin-top:10px}
+.authbox input{min-height:46px}
+.links{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px}
+.link{background:none;color:var(--p2);font-weight:600;padding:9px 12px;border-radius:9px}
+.link:hover{background:var(--p3)}
+.pw{position:relative;display:block}
+.pw input{padding-right:66px}
+.eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);background:none;color:var(--p2);font-size:13px;font-weight:600;padding:8px 10px;border-radius:8px}
+.eye:hover{background:var(--p3)}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--p);color:#fff}
+.topin{max-width:1180px;margin:auto;min-height:68px;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.acct{display:flex;align-items:center;gap:8px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;background:transparent;color:#d3dfea}
+button.pill{background:rgba(255,255,255,.1);color:#fff}
+button.pill:hover{background:rgba(255,255,255,.2)}
+.top :focus-visible{outline-color:var(--y)}
+.tabs{display:flex;gap:4px}
+.tabs button{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 13px;border-radius:10px;background:none;color:#b9cbdd;font-weight:500}
+.tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
+.tabs button.on{background:#fff;color:var(--p);font-weight:600}
+.tabs b{background:var(--y);color:var(--p);border-radius:99px;padding:1px 8px;font-size:12px;line-height:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:auto;padding:26px 20px 56px}
+section{scroll-margin-top:88px}
+
+/* Surfaces */
+.card{background:#fff;border:1px solid var(--b);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.sectionhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.sectionhead>div:first-child{flex:1 1 340px}
+.sectionhead .muted{margin-top:4px;max-width:68ch}
+.sectionhead label{margin-top:0}
+
+/* Meal card */
+.home{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.mealcard{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#e3effc,#cde1f7);border:1px solid #bdd5ef;color:var(--p);padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;box-shadow:0 10px 26px rgba(21,96,176,.13);transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.mealcard>*{position:relative}
+.mealcard .plate{position:absolute;right:-90px;top:-70px;width:360px;height:360px;color:var(--p2)}
+.cardtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chip{background:var(--y);color:var(--p);font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px}
+.who strong{display:block;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.who strong+strong{margin-top:6px;font-size:17px;font-weight:500;letter-spacing:.06em;color:#3b5673;font-variant-numeric:tabular-nums}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}
+.pi span{display:block;font-size:12px;color:var(--m)}
+.pi strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.mealcard .pi span{color:#456180}
+.mealcard .profile{padding-top:18px;border-top:1px solid rgba(21,96,176,.2)}
+
+/* Payment */
+.pay{display:flex;flex-direction:column}
+.pay .btn{margin-top:auto;width:100%;min-height:48px;white-space:normal}
+.pay .notice{margin-bottom:18px}
+.due{display:block;font-size:42px;line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:16px 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+/* Stats */
+.grid{display:grid;gap:14px}
+.month-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--b);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.stat small{display:block;color:var(--m);font-size:13px;line-height:1.3}
+.stat b{display:block;font-size:24px;line-height:1.2;margin-top:3px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--p3);color:var(--p2);flex:none}
+.ico.am{background:var(--o2);color:var(--o)}.ico.gr{background:var(--g2);color:var(--g)}.ico.vi{background:var(--v2);color:var(--v)}
+
+/* Forms, buttons, messages */
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;min-height:44px;padding:9px 13px;border:1px solid #cbd5e0;border-radius:11px;background:#fff;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#6f7d8e}
+input:hover,select:hover{border-color:#9fb0c2}
+input:focus,select:focus{outline:0;border-color:var(--p2);box-shadow:0 0 0 3px rgba(21,96,176,.16)}
+input[readonly]{background:var(--bg)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 17px;border-radius:11px;font-weight:600;white-space:nowrap;transition:filter .15s,transform .1s}
+.btn:not(:disabled):hover{filter:brightness(.93)}
+.btn:not(:disabled):active{transform:scale(.97)}
+.primary{background:var(--p2);color:#fff}.success{background:var(--g);color:#fff}.danger{background:var(--r);color:#fff}.warning{background:var(--o);color:#fff}
+.light{background:#fff;color:var(--t);box-shadow:inset 0 0 0 1px #cbd5e0}
+.notice{margin-top:14px;padding:11px 14px;border-radius:11px;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.info{background:var(--p3);color:#124f91}.ok{background:var(--g2);color:#146239}.err{background:var(--r2);color:#a52a21}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;line-height:17px;font-weight:700}
+.approved{background:var(--p3);color:#124f91}.rejected{background:#e9edf2;color:#4c5867}.pending{background:var(--y);color:var(--p)}
+
+/* Planner */
+.clock{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border-radius:14px;background:var(--p);color:#fff}
+.clock .i{color:var(--y);width:24px;height:24px}
+.clock p{flex:1 1 220px;color:#d3dfea}
+.clock p b{color:#fff;font-weight:600}
+.clock output{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+details{margin-top:12px;border:1px solid var(--b);border-radius:12px}
+summary{cursor:pointer;padding:11px 14px;font-weight:600;font-size:13px;border-radius:12px}
+summary:hover{background:var(--bg)}
+details ul{padding:2px 18px 14px 32px;display:grid;gap:5px;color:var(--m);font-size:13px;max-width:80ch}
+.planbar{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:18px}
+.seg{display:inline-flex;padding:4px;background:var(--bg);border:1px solid var(--b);border-radius:12px}
+.seg button{min-height:36px;padding:6px 15px;border-radius:9px;background:none;font-weight:600;font-size:13px;color:var(--m)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--t);box-shadow:0 1px 3px rgba(11,42,71,.16)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--m)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
+
+.month-table,.month-table thead,.month-table tbody{display:block;min-width:0}
+.month-table tr{display:grid;grid-template-columns:192px repeat(3,minmax(0,1fr));gap:8px;padding:8px 0;border-bottom:1px solid var(--b2)}
+.month-table tbody tr:last-child{border-bottom:0}
+.month-table th{background:none;border:0;padding:4px 12px}
+.month-table th.daycell{padding-left:4px}
+.month-table td{--c:#8695a6;border:0;border-radius:13px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name act" "price act" "stat stat";column-gap:10px;align-content:start;background:#f7f9fc;box-shadow:inset 0 0 0 1px var(--b2)}
+.month-table td>strong{grid-area:name;font-size:14px;font-weight:600}
+.month-table td>.muted{grid-area:price;font-variant-numeric:tabular-nums}
+.month-table td>.month-actions{grid-area:act;align-self:center}
+.month-table td>.refundtext{grid-area:stat;margin-top:8px;font-size:12px;line-height:1.4;font-weight:600;color:var(--m)}
+.month-table td[data-state=due]{background:var(--o2);box-shadow:inset 0 0 0 1px #f3d9ab}.month-table td[data-state=due]>.refundtext{color:#8a4a05}
+.month-table td[data-state=paid]{background:var(--g2);box-shadow:inset 0 0 0 1px #bfe5cf}.month-table td[data-state=paid]>.refundtext{color:#146239}
+.month-table td[data-state=eaten]{background:var(--p3);box-shadow:inset 0 0 0 1px #c5dcf4}.month-table td[data-state=eaten]>.refundtext{color:#124f91}
+.month-table td[data-state=missed]{background:var(--r2);box-shadow:inset 0 0 0 1px #f6cfcc}.month-table td[data-state=missed]>.refundtext{color:#a52a21}
+.month-table td[data-state=refund]{background:var(--v2);box-shadow:inset 0 0 0 1px #d6d1f5}.month-table td[data-state=refund]>.refundtext{color:#4739a3}
+.month-table td.daycell{display:grid;grid-template-columns:60px minmax(0,1fr);grid-template-areas:"tile wd" "tile meta";column-gap:13px;align-content:center;background:none;box-shadow:none;padding:4px}
+.month-table td.daycell>strong{grid-area:tile;align-self:center;overflow:hidden;border-radius:13px;background:#fff;border:1px solid #c5dcf4;text-align:center;box-shadow:0 2px 6px rgba(21,96,176,.1)}
+.daycell .mon,.daycell .num{display:block}
+.daycell .mon{background:var(--p3);color:#124f91;font-size:12px;line-height:20px;font-weight:600}
+.daycell .num{font-size:25px;line-height:38px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.month-table td.daycell>.muted{grid-area:wd;align-self:end;font-size:15px;font-weight:600;color:var(--t)}
+.daycell .badge{display:none}
+.daycell .meta{grid-area:meta;white-space:nowrap;align-self:start;font-size:12px;line-height:1.35;color:var(--m)}
+.daycell .dots{display:flex;gap:4px;margin-top:6px}
+.daycell .dots i{width:16px;height:5px;border-radius:9px;background:#d5dde6}
+.daycell .dots i[data-state=due]{background:#e39a2d}.daycell .dots i[data-state=paid]{background:#2c9d62}.daycell .dots i[data-state=eaten]{background:#3b82cf}.daycell .dots i[data-state=missed]{background:#d9635a}.daycell .dots i[data-state=refund]{background:#7a6bd6}
+.month-row-today .daycell .mon{background:var(--y);color:var(--p)}.month-table .month-row-today td.daycell>strong{border-color:var(--y)}
+.month-row-today .daycell .meta{color:#8a4a05;font-weight:600}
+tr:has(.badge.rejected) .daycell .mon{background:#e9edf2;color:#4c5867}tr:has(.badge.rejected) .daycell .num{color:var(--m)}.month-table tr:has(.badge.rejected) td.daycell>strong{border-color:var(--b);box-shadow:none}
+.month-table tr.month-row-today{background:#fffaf0;border-radius:16px;box-shadow:0 0 0 2px var(--y);padding:8px;margin:6px 0;border-bottom:0}
+.month-table td[colspan]{display:block;grid-column:1/-1}
+.upcoming tbody:has(.badge.pending,.badge.approved) tr:has(.badge.rejected){display:none}
+.month-action{min-height:38px;padding:6px 13px;font-size:13px;border-radius:10px;white-space:normal;line-height:1.2}
+.month-action.success{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
+.month-action.success:hover{background:var(--g);color:#fff;filter:none}
+.month-action.danger{background:#fff;color:#a52a21;box-shadow:inset 0 0 0 1px #e3aaa5}
+.month-action.danger:hover{background:var(--r);color:#fff;filter:none}
+.month-action:disabled{background:none;box-shadow:none;color:var(--m);font-size:12px;padding:6px 0;cursor:default;text-align:right}
+
+/* History tables */
+.tbl.list{overflow:auto;max-height:440px;margin-top:14px;border:1px solid var(--b);border-radius:13px}
+table{width:100%;min-width:760px;border-collapse:separate;border-spacing:0}
+table.sm{min-width:540px}
+th,td{padding:12px 15px;border-bottom:1px solid var(--b2);font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+th{color:var(--m);font-weight:600;white-space:nowrap}
+.list th{position:sticky;top:0;background:#f8fafc}
+.list tbody tr:last-child td{border-bottom:0}
+.list tbody tr:hover td{background:#f8fbfe}
+td[colspan]{padding:44px 16px;text-align:center;color:var(--m)}
+#hist td:nth-child(2){text-transform:capitalize;font-weight:600}
+#creditHist td:nth-child(2){text-transform:capitalize}
+#hist td[data-state]{font-weight:600}
+#hist td[data-state=due]{color:#8a4a05}#hist td[data-state=paid]{color:#146239}#hist td[data-state=eaten]{color:#124f91}#hist td[data-state=missed]{color:#a52a21}#hist td[data-state=refund]{color:#4739a3}#hist td[data-state=off]{color:var(--m)}
+
+/* Account waiting */
+.wait{max-width:640px;margin:32px auto 0;text-align:center;padding:36px 30px}
+.wait .ico{width:60px;height:60px;border-radius:18px;margin:0 auto 18px}.wait .ico .i{width:28px;height:28px}
+.wait #pText{margin-top:8px;font-size:15px}
+#pStatus{margin-top:14px;font-weight:700}
+.wait .profile{margin-top:26px;padding-top:24px;border-top:1px solid var(--b);text-align:left}
+
+/* Dialogs */
+.modal{position:fixed;inset:0;background:rgba(9,27,46,.58);display:grid;place-items:center;padding:16px;z-index:20}
+.modalbox{width:min(460px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(9,27,46,.3);animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+#payBreak{font-size:14px;line-height:1.8}#payBreak b{font-size:16px}
+.inline{display:flex;gap:8px}.inline input{min-width:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.actions .btn{flex:1 1 auto}
+
+@media(max-width:1000px){.month-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (min-width:901px) and (max-width:1120px){
+  #headId{display:none}.brand{white-space:nowrap}
+  .tabs button{padding:8px 10px}
+  .profile{grid-template-columns:repeat(2,minmax(0,1fr))}.profile .mail{grid-column:1/-1}
+  .month-table td:not(.daycell){grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "price" "stat" "act"}
+  .month-table td>.month-actions{margin-top:8px}
+}
+@media screen and (max-width:900px){
+  .auth{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .hero{position:relative;height:auto;padding:22px 24px}.herotext{display:none}
+  .hero .plate{width:300px;height:300px;right:-110px;margin-top:-150px}
+  .authpane{place-items:start center;padding:34px 22px}
+  .home{grid-template-columns:minmax(0,1fr)}
+  .topin{padding:10px 16px}
+  .wrap{padding:20px 16px calc(100px + env(safe-area-inset-bottom))}
+  .tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--b);padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px;box-shadow:0 -6px 20px rgba(11,42,71,.07)}
+  .tabs button{position:relative;flex:1;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;font-size:12px;color:var(--m)}
+  .tabs button:hover{background:none;color:var(--p)}
+  .tabs button.on{background:var(--p3);color:var(--p2)}
+  .tabs b{position:absolute;top:-18px;padding:0 7px;font-size:11px;border:2px solid #fff;white-space:nowrap}
+  .tabs :focus-visible{outline-color:var(--p2)}
+  .month-table thead{display:none}
+  .month-table tr{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0}
+  .month-table tr.month-row-today{padding:12px}
+  .month-table td.daycell{padding:0 2px 4px}
+  .pay .btn{margin-top:0}
+}
+@media(max-width:600px){
+  input,select{font-size:16px}
+  .card{padding:18px;border-radius:16px}
+  .mealcard{padding:20px;border-radius:20px;gap:22px}
+  .profile{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile .mail{grid-column:1/-1}
+  .stat{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}.stat b{font-size:21px}
+  #headId{display:none}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .sectionhead>div{width:100%}
+  .seg{width:100%}.seg button{flex:1}
+  .modal{place-items:end center;padding:0}.modalbox{width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{.no-print,.top{display:none!important}body{background:#fff}.wrap{padding:0;max-width:none}.card,.mealcard,.stat{box-shadow:none}.tbl.list{overflow:visible;max-height:none}.month-table tr{break-inside:avoid}table{min-width:0}}
 </style></head>
 <body>
-<div id="auth" class="auth"><div class="card authbox">
-<h1 style="text-align:center">Smart Dining</h1><p class="muted" style="text-align:center">Student Dining Management Portal</p>
-<div id="loginBox">
-<label>Student ID</label><input id="loginId" placeholder="Enter your Student ID" autocomplete="username">
-<label>Password</label><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
-<button class="btn primary" style="width:100%;margin-top:12px" onclick="login()">Login</button>
-<div style="text-align:center;margin-top:10px"><button class="pill" style="background:none;color:var(--p2)" onclick="showRegister()">Create New Account</button></div>
-<div style="text-align:center"><button class="pill" style="background:none;color:var(--p2)" onclick="showReset()">Forgot password? Reset by Gmail</button></div>
-<div id="loginMsg"></div></div>
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M18 21V3c-2.500 1-4 4-4 7.500 0 2 1.500 3.500 4 3.500"/></symbol>
+<symbol id="i-plate" viewBox="0 0 400 400"><g fill="none" stroke="currentColor"><circle cx="200" cy="200" r="196" stroke-opacity=".12" stroke-width="2"/><circle cx="200" cy="200" r="182" stroke-opacity=".07" stroke-width="18"/><circle cx="200" cy="200" r="122" stroke-opacity=".14" stroke-width="2"/></g><circle cx="200" cy="200" r="121" fill="currentColor" fill-opacity=".035"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5.500 9.500V20h13V9.500M10 20v-6h4v6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 3v4M16 3v4M9 15.500l2 2 4-4"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3 10h18M7 15h3"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M18 8V5a1.500 1.500 0 0 0-1.500-1.500H5.500a2.500 2.500 0 0 0 0 5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V6M17 14.200v.1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-refund" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H9M8 5 4 9l4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 21a7.500 7.500 0 0 1 15 0"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol>
+</svg>
+
+<div id="auth" class="auth">
+<div class="hero"><svg class="plate" aria-hidden="true"><use href="#i-plate"/></svg><div class="brandrow"><span class="logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span><div><div class="brand">Smart Dining</div><div class="sub">Student Dining Management Portal</div></div></div>
+<div class="herotext"><h2>Plan your meals for the whole month.</h2><ul><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Change a meal until 10:00 PM the day before</li><li><svg class="i" aria-hidden="true"><use href="#i-refund"/></svg>Turn a paid meal OFF in time and get credit</li><li><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>See every meal, payment and credit in one place</li></ul></div></div>
+<div class="authpane"><div class="authbox">
+<div id="loginBox"><h1>Student Login</h1><p class="muted" style="margin-top:4px">Use your Student ID and password.</p>
+<label for="loginId">Student ID</label><input id="loginId" placeholder="Enter your Student ID" autocomplete="username">
+<label for="loginPass">Password</label><span class="pw"><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password"></span>
+<button class="btn primary" onclick="login()">Login</button>
+<div class="links"><button class="link" onclick="showRegister()">Create New Account</button><button class="link" onclick="showReset()">Forgot password? Reset by Gmail</button></div>
+<div id="loginMsg" role="status"></div></div>
 <div id="registerBox" class="hidden">
-<h2>Create New Account</h2><p class="muted">Hall is controlled by the dining administrator. Your account must be approved before meals can be booked.</p>
-<div class="row2"><div><label>Student ID</label><input id="rId" autocomplete="off"></div><div><label>Room No</label><input id="rRoom"></div></div>
-<label>Full Name</label><input id="rName" autocomplete="name">
-<div class="row2"><div><label>Phone</label><input id="rPhone" autocomplete="tel"></div><div><label>Gmail</label><input id="rEmail" type="email" autocomplete="email"></div></div>
-<div class="row2"><div><label>Create Password</label><input id="rPass" type="password" autocomplete="new-password"></div><div><label>Confirm Password</label><input id="rPass2" type="password" autocomplete="new-password"></div></div>
-<button class="btn success" style="width:100%;margin-top:12px" onclick="register()">Submit Registration</button>
-<button class="btn light" style="width:100%;margin-top:8px" onclick="showLogin()">Back to Login</button><div id="registerMsg"></div></div>
-<div id="resetBox" class="hidden"><h2>Reset Password</h2><p class="muted">Use the Student ID and the Gmail used during registration.</p>
-<label>Student ID</label><input id="resetId"><label>Gmail</label><input id="resetEmail" type="email">
-<button class="btn primary" style="width:100%;margin-top:12px" onclick="resetRequest()">Send Reset Email</button><button class="btn light" style="width:100%;margin-top:8px" onclick="showLogin()">Back to Login</button><div id="resetMsg"></div></div>
-</div></div>
+<h1>Create New Account</h1><p class="muted" style="margin-top:6px">Hall is controlled by the dining administrator. Your account must be approved before meals can be booked.</p>
+<div class="row2"><div><label for="rId">Student ID</label><input id="rId" autocomplete="off"></div><div><label for="rRoom">Room No</label><input id="rRoom"></div></div>
+<label for="rName">Full Name</label><input id="rName" autocomplete="name">
+<div class="row2"><div><label for="rPhone">Phone</label><input id="rPhone" type="tel" autocomplete="tel"></div><div><label for="rEmail">Gmail</label><input id="rEmail" type="email" autocomplete="email"></div></div>
+<div class="row2"><div><label for="rPass">Create Password</label><span class="pw"><input id="rPass" type="password" autocomplete="new-password"></span></div><div><label for="rPass2">Confirm Password</label><span class="pw"><input id="rPass2" type="password" autocomplete="new-password"></span></div></div>
+<button class="btn success" onclick="register()">Submit Registration</button>
+<button class="btn light" onclick="showLogin()">Back to Login</button><div id="registerMsg" role="status"></div></div>
+<div id="resetBox" class="hidden"><h1>Reset Password</h1><p class="muted" style="margin-top:6px">Use the Student ID and the Gmail used during registration.</p>
+<label for="resetId">Student ID</label><input id="resetId"><label for="resetEmail">Gmail</label><input id="resetEmail" type="email">
+<button class="btn primary" onclick="resetRequest()">Send Reset Email</button><button class="btn light" onclick="showLogin()">Back to Login</button><div id="resetMsg" role="status"></div></div>
+</div></div></div>
 
-<div id="pending" class="hidden"><div class="top"><div class="topin"><div><div class="brand">SMART DINING</div><div class="sub">Student Account Center</div></div><button class="pill" onclick="logout()">Logout</button></div></div><main class="wrap">
-<div class="card"><h1 style="text-align:center" id="pTitle">Registration Pending</h1><p id="pText" class="muted" style="text-align:center">Your account is waiting for administrator approval.</p><div id="pStatus" style="text-align:center;font-weight:900;color:var(--o)">PENDING</div><hr>
-<div class="profile"><div class="pi"><span>Name</span><strong id="pn"></strong></div><div class="pi"><span>Student ID</span><strong id="pid"></strong></div><div class="pi"><span>Room</span><strong id="pr"></strong></div><div class="pi"><span>Phone</span><strong id="pp"></strong></div><div class="pi"><span>Gmail</span><strong id="pe"></strong></div></div></div></main></div>
+<div id="pending" class="hidden"><div class="top"><div class="topin"><div class="brandrow"><span class="logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span><div><div class="brand">Smart Dining</div><div class="sub">Student Account Center</div></div></div><button class="pill" onclick="logout()"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg>Logout</button></div></div><main class="wrap">
+<div class="card wait"><span class="ico am"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span><h1 id="pTitle">Registration Pending</h1><p id="pText" class="muted">Your account is waiting for administrator approval.</p><div id="pStatus" style="color:var(--o)">PENDING</div>
+<div class="profile"><div class="pi"><span>Name</span><strong id="pn"></strong></div><div class="pi"><span>Student ID</span><strong id="pid"></strong></div><div class="pi"><span>Room</span><strong id="pr"></strong></div><div class="pi"><span>Phone</span><strong id="pp"></strong></div><div class="pi mail"><span>Gmail</span><strong id="pe"></strong></div></div></div></main></div>
 
-<div id="app" class="hidden"><div class="top"><div class="topin"><div><div class="brand">SMART DINING</div><div class="sub" id="hallLabel"></div></div><div><span class="pill" id="headId"></span> <button class="pill" onclick="logout()">Logout</button></div></div></div>
+<div id="app" class="hidden"><div class="top"><div class="topin"><div class="brandrow"><span class="logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span><div><div class="brand">Smart Dining</div><div class="sub" id="hallLabel"></div></div></div>
+<nav class="tabs no-print" aria-label="Sections"><button type="button" class="on" data-go="secHome"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</button><button type="button" data-go="secPay"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg>Pay<b id="navDue" class="hidden"></b></button><button type="button" data-go="secPlan"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Meals</button><button type="button" data-go="secCredit"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>Credit</button><button type="button" data-go="secHist"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>History</button></nav>
+<div class="acct"><span class="pill" id="headId"></span><button class="pill" onclick="logout()"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg>Logout</button></div></div></div>
 <main class="wrap">
-<div class="card"><div class="profile"><div class="pi"><span>Name</span><strong id="sName"></strong></div><div class="pi"><span>Student ID</span><strong id="sId"></strong></div><div class="pi"><span>Room</span><strong id="sRoom"></strong></div><div class="pi"><span>Phone</span><strong id="sPhone"></strong></div><div class="pi"><span>Gmail</span><strong id="sEmail"></strong></div><div class="pi"><span>RFID</span><strong id="sRfid">Not assigned</strong></div><div class="pi"><span>Card</span><strong id="sCard">Inactive</strong></div><div class="pi"><span>Account</span><strong id="sAccount">APPROVED</strong></div><div class="pi"><span>Credit Balance</span><strong id="sCredit" style="color:var(--g)">৳0.00</strong></div></div></div>
-<div class="grid month-stat-grid" style="margin-top:14px"><div class="stat"><small>Selected Month · Meals ON</small><b id="stOn">0</b></div><div class="stat"><small>Unpaid Booking Amount</small><b id="stDue">৳0.00</b></div><div class="stat"><small>Paid Amount (not refunded)</small><b id="stPaid">৳0.00</b></div><div class="stat"><small>Consumed Meals</small><b id="stConsumed">0</b></div></div>
-<div class="card deadline" style="margin-top:14px"><div class="sectionhead"><div><h2 style="margin-bottom:5px">Monthly Meal Planner</h2><p class="muted" style="margin:0">Select breakfast, lunch and dinner for any future date in this month. Same-day booking is disabled.</p></div><div style="min-width:190px"><label for="mealMonth">Month</label><input type="month" id="mealMonth" onchange="loadMonth()"></div></div><div class="notice info">Planning deadline: meals for a date must be turned ON by 10:00 PM (Bangladesh time) on the previous day. You may book several days ahead. After the deadline, ON/OFF changes are locked. Turning OFF a paid meal (before the deadline) adds its price to your Credit Balance. Credit is used automatically in your next payment, and you can turn the meal ON again. Today's and past meals cannot be turned OFF or refunded: a meal you do not eat is marked MISSED (no refund).</div><div id="monthMsg"></div>
-<div class="tbl" style="margin-top:12px"><table class="month-table"><thead><tr><th class="daycell">Date</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody id="monthBody"><tr><td colspan="4">Loading monthly plan…</td></tr></tbody></table></div></div>
-<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2 style="margin-bottom:4px">Payment</h2><p class="muted">This build records demo payment entries only; it does not transfer real bKash/Nagad money.</p></div><b id="payDue" style="font-size:24px">৳0.00</b></div><div class="notice info" id="creditLine"></div><button class="btn primary" style="margin-top:10px" onclick="openPayment()">Pay All Unpaid Meals in Selected Month</button><div id="payMsg"></div></div>
-<div class="card" style="margin-top:14px"><h2>Credit History</h2><div class="tbl"><table style="min-width:520px"><thead><tr><th>Time</th><th>Type</th><th>Amount</th><th>Note</th></tr></thead><tbody id="creditHist"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></div>
-<div class="card" style="margin-top:14px"><h2>Recent Meal History</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Meal</th><th>Price</th><th>Status</th><th>Entry</th><th>Consumed</th></tr></thead><tbody id="hist"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></div>
+<h1>My Dining</h1>
+<div class="home">
+<section id="secHome" class="mealcard"><svg class="plate" aria-hidden="true"><use href="#i-plate"/></svg>
+<div class="cardtop"><span class="logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span><div class="pi"><span class="vh">Account</span><strong id="sAccount" class="chip">APPROVED</strong></div></div>
+<div class="who"><span class="vh">Name</span><strong id="sName"></strong><strong id="sId" aria-label="Student ID"></strong></div>
+<div class="profile"><div class="pi"><span>Credit Balance</span><strong id="sCredit">৳0.00</strong></div><div class="pi"><span>RFID</span><strong id="sRfid">Not assigned</strong></div><div class="pi"><span>Card</span><strong id="sCard">Inactive</strong></div><div class="pi"><span>Room</span><strong id="sRoom"></strong></div><div class="pi"><span>Phone</span><strong id="sPhone"></strong></div><div class="pi mail"><span>Gmail</span><strong id="sEmail"></strong></div></div></section>
+<section id="secPay" class="card pay"><h2>Payment</h2><b id="payDue" class="due">৳0.00</b><p class="muted">Unpaid meals in the selected month</p><div class="notice info" id="creditLine"></div><button class="btn primary" onclick="openPayment()">Pay All Unpaid Meals in Selected Month</button><div id="payMsg" role="status"></div><p class="muted" style="margin-top:12px">This build records demo payment entries only; it does not transfer real bKash/Nagad money.</p></section>
+</div>
+<div class="grid month-stat-grid gap"><div class="stat"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span><div><small>Selected Month · Meals ON</small><b id="stOn">0</b></div></div><div class="stat"><span class="ico am"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><div><small>Unpaid Booking Amount</small><b id="stDue">৳0.00</b></div></div><div class="stat"><span class="ico gr"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><div><small>Paid Amount (not refunded)</small><b id="stPaid">৳0.00</b></div></div><div class="stat"><span class="ico vi"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span><div><small>Consumed Meals</small><b id="stConsumed">0</b></div></div></div>
+<section id="secPlan" class="card gap"><div class="sectionhead"><div><h2>Monthly Meal Planner</h2><p class="muted">Select breakfast, lunch and dinner for any future date in this month. Same-day booking is disabled.</p></div><div style="min-width:190px"><label for="mealMonth">Month</label><input type="month" id="mealMonth" onchange="loadMonth()"></div></div>
+<div class="clock no-print"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><p>Time left to change meals for <b id="cdDay">tomorrow</b></p><output id="cdTime" aria-live="off">--:--:--</output></div>
+<details><summary>Booking and refund rules</summary><ul><li>Planning deadline: meals for a date must be turned ON by 10:00 PM (Bangladesh time) on the previous day. You may book several days ahead.</li><li>After the deadline, ON/OFF changes are locked.</li><li>Turning OFF a paid meal (before the deadline) adds its price to your Credit Balance. Credit is used automatically in your next payment, and you can turn the meal ON again.</li><li>Today's and past meals cannot be turned OFF or refunded: a meal you do not eat is marked MISSED (no refund).</li></ul></details>
+<div id="monthMsg" role="status"></div>
+<div class="planbar no-print"><div class="seg" role="group" aria-label="Days to show"><button type="button" data-days="upcoming" aria-pressed="true">Today &amp; upcoming</button><button type="button" data-days="all" aria-pressed="false">All days</button></div><div class="legend"><span style="--c:#e39a2d">Unpaid</span><span style="--c:#2c9d62">Paid</span><span style="--c:#3b82cf">Consumed</span><span style="--c:#d9635a">Missed</span></div></div>
+<div id="planTbl" class="tbl upcoming" style="margin-top:12px"><table class="month-table"><thead><tr><th class="daycell">Date</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody id="monthBody"><tr><td colspan="4">Loading monthly plan…</td></tr></tbody></table></div></section>
+<section id="secCredit" class="card gap"><h2>Credit History</h2><div class="tbl list"><table class="sm"><thead><tr><th>Time</th><th>Type</th><th>Amount</th><th>Note</th></tr></thead><tbody id="creditHist"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></section>
+<section id="secHist" class="card gap"><h2>Recent Meal History</h2><div class="tbl list"><table><thead><tr><th>Date</th><th>Meal</th><th>Price</th><th>Status</th><th>Entry</th><th>Consumed</th></tr></thead><tbody id="hist"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></section>
 </main></div>
 
-<div id="payModal" class="modal hidden"><div class="modalbox"><h2>Demo Payment</h2><div id="payBreak" class="notice info"></div><label>Method</label><select id="payMethod"><option>bKash</option><option>Nagad</option></select><label>Demo Transaction ID</label><div style="display:flex;gap:8px;align-items:center"><input id="payRef" placeholder="TXN-001" readonly><button class="btn light" type="button" onclick="generateTransactionId()">Generate</button></div><p class="muted" style="margin:7px 0 0">A demo transaction ID will be generated automatically.</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn success" onclick="payDue()">Confirm Payment</button><button class="btn light" onclick="hide('payModal')">Cancel</button></div><div id="payModalMsg"></div></div></div>
-<div id="recoverModal" class="modal hidden"><div class="modalbox"><h2>Set New Password</h2><label>New Password</label><input id="newPass" type="password"><label>Confirm</label><input id="newPass2" type="password"><button class="btn primary" style="width:100%;margin-top:12px" onclick="saveNewPass()">Update Password</button><div id="recoverMsg"></div></div></div>
+<div id="payModal" class="modal hidden"><div class="modalbox" role="dialog" aria-modal="true" aria-label="Demo Payment"><h2>Demo Payment</h2><div id="payBreak" class="notice info"></div><label for="payMethod">Method</label><select id="payMethod"><option>bKash</option><option>Nagad</option></select><label for="payRef">Demo Transaction ID</label><div class="inline"><input id="payRef" placeholder="TXN-001" readonly><button class="btn light" type="button" onclick="generateTransactionId()">Generate</button></div><p class="muted" style="margin-top:7px">A demo transaction ID will be generated automatically.</p><div class="actions"><button class="btn success" onclick="payDue()">Confirm Payment</button><button class="btn light" onclick="hide('payModal')">Cancel</button></div><div id="payModalMsg" role="status"></div></div></div>
+<div id="recoverModal" class="modal hidden"><div class="modalbox" role="dialog" aria-modal="true" aria-label="Set New Password"><h2>Set New Password</h2><label for="newPass">New Password</label><span class="pw"><input id="newPass" type="password" autocomplete="new-password"></span><label for="newPass2">Confirm</label><span class="pw"><input id="newPass2" type="password" autocomplete="new-password"></span><div class="actions"><button class="btn primary" onclick="saveNewPass()">Update Password</button></div><div id="recoverMsg" role="status"></div></div></div>
 
+<script>
+/* Display only: navigation, countdown, filter and status colours. No Supabase calls here. */
+(()=>{
+const el=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)];
+
+/* Show / hide password */
+all('.pw').forEach(w=>{const inp=w.querySelector('input'),b=document.createElement('button');b.type='button';b.className='eye';b.textContent='Show';b.setAttribute('aria-label','Show password');
+  b.addEventListener('click',()=>{const on=inp.type==='password';inp.type=on?'text':'password';b.textContent=on?'Hide':'Show';b.setAttribute('aria-label',(on?'Hide':'Show')+' password')});w.append(b)});
+['loginId','loginPass'].forEach(id=>el(id).addEventListener('keydown',e=>{if(e.key==='Enter')el('loginBox').querySelector('.btn.primary').click()}));
+
+/* Section navigation */
+const tabs=all('[data-go]');
+tabs.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.go;if(id==='secHome')return scrollTo({top:0});el(id).scrollIntoView();
+  if(id==='secPay')el(id).animate([{boxShadow:'0 0 0 4px #f4b942'},{boxShadow:'0 0 0 4px #f4b94200'}],{duration:1100,easing:'ease-in'})}));
+const order=['secHome','secPay','secPlan','secCredit','secHist'];
+const mark=()=>{if(el('app').classList.contains('hidden'))return;let cur='secHome',prev=null;
+  for(const id of order){const top=el(id).getBoundingClientRect().top;if(top<=160&&(prev===null||top>prev+40))cur=id;prev=top}
+  if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='secHist';
+  tabs.forEach(b=>{const on=b.dataset.go===cur;b.classList.toggle('on',on);on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})};
+addEventListener('scroll',mark,{passive:true});
+
+/* Status colours, read from the text the planner already shows */
+const state=t=>/REFUND/.test(t)?'refund':/CONSUMED|ENTRY/.test(t)?'eaten':/MISSED/.test(t)?'missed':/UNPAID/.test(t)?'due':/PAID/.test(t)?'paid':'off';
+const watch=(id,fn)=>{new MutationObserver(fn).observe(el(id),{childList:true,characterData:true,subtree:true});fn()};
+watch('monthBody',()=>{
+  all('#monthBody .refundtext').forEach(x=>x.parentElement.dataset.state=state(x.firstChild?.textContent||''));
+  /* Turn 2026-12-18 into a calendar page with weekday, distance and the day's three meals */
+  const today=Math.floor((Date.now()+216e5)/864e5);
+  all('#monthBody .daycell').forEach(c=>{const s=c.querySelector('strong');if(c.dataset.done||!s)return;c.dataset.done=1;
+    const iso=s.textContent.trim(),d=new Date(iso+'T00:00:00Z');if(isNaN(d))return;
+    const f=o=>d.toLocaleDateString('en-US',{...o,timeZone:'UTC'}),n=Math.round(d/864e5)-today;
+    s.title=iso;s.innerHTML=`<span class="mon">${f({month:'short'})}</span><span class="num">${d.getUTCDate()}</span>`;
+    c.querySelector('.muted').textContent=f({weekday:'long'});
+    const meals=[...c.parentElement.querySelectorAll('td[data-state]')].map(x=>x.dataset.state),on=meals.filter(x=>x!=='off'&&x!=='refund').length;
+    const m=document.createElement('div');m.className='meta';
+    m.innerHTML=`${n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':n>0?`In ${n} days`:`${-n} days ago`} · ${on} ON<div class="dots" aria-hidden="true">${meals.map(x=>`<i data-state="${x}"></i>`).join('')}</div>`;
+    c.append(m)})});
+watch('hist',()=>all('#hist td:nth-child(4)').forEach(x=>x.dataset.state=state(x.textContent)));
+watch('payDue',()=>{const t=el('payDue').textContent;el('navDue').textContent=t;el('navDue').classList.toggle('hidden',!(parseFloat(t.replace(/[^\d.]/g,''))>0))});
+
+/* Today & upcoming / all days */
+const days=all('[data-days]');
+days.forEach(b=>b.addEventListener('click',()=>{el('planTbl').classList.toggle('upcoming',b.dataset.days==='upcoming');days.forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+
+/* Countdown to the next 10:00 PM, Bangladesh time (UTC+6) */
+const H=36e5,D=24*H,two=n=>String(n).padStart(2,'0');
+const tick=()=>{const now=Date.now()+6*H,day=Math.floor(now/D)*D;let end=day+22*H;if(now>end)end+=D;
+  const s=Math.floor((end-now)/1000);el('cdTime').textContent=two(Math.floor(s/3600))+':'+two(Math.floor(s/60)%60)+':'+two(s%60);
+  el('cdDay').textContent=new Date(end+2*H).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})};
+tick();setInterval(tick,1000);
+
+/* Meal card follows the pointer slightly */
+const card=el('secHome');
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*5+'deg');card.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*5+'deg')});
+  card.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')})}
+})();
+</script>
 <script type="module">
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from "./supabase-config.js";

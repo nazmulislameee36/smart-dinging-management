@@ -1,24 +1,258 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Dining | Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
 <style>
-:root{--p:#0d3b66;--p2:#145da0;--g:#20854f;--r:#c0392b;--o:#e58e26;--bg:#f4f7fb;--b:#dce5ee;--m:#6b7280;--t:#202936}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--t)}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}.hidden{display:none!important}.top{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}.topin{max-width:1400px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:21px;font-weight:900}.sub{font-size:11px;opacity:.8}.pill{padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.15);color:#fff}.login{min-height:100vh;display:grid;place-items:center;padding:18px}.box{width:min(440px,100%)}.layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 70px)}.side{background:#fff;border-right:1px solid var(--b);padding:12px;position:sticky;top:0;height:calc(100vh - 70px)}.side button{width:100%;padding:10px;text-align:left;background:transparent;border-radius:8px;margin-bottom:5px;font-weight:800;color:#304155}.side button.active,.side button:hover{background:#eef5fb;color:var(--p2)}.main{padding:18px;max-width:1500px}.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:16px;box-shadow:0 7px 22px rgba(13,59,102,.06)}.grid{display:grid;gap:13px}.g3{grid-template-columns:repeat(3,1fr)}.g6{grid-template-columns:repeat(6,1fr)}@media(max-width:1200px){.g6{grid-template-columns:repeat(3,1fr)}}@media(max-width:800px){.layout{grid-template-columns:1fr}.side{height:auto;position:static;display:flex;overflow:auto}.side button{min-width:max-content;width:auto}.g3,.g6{grid-template-columns:1fr}}.section{display:none}.section.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.toolbar>div{flex:1;min-width:170px}label{display:block;font-size:12px;font-weight:800;margin:9px 0 5px}input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--b);border-radius:8px;background:#fff}.btn{padding:9px 12px;border-radius:8px;font-weight:800}.primary{background:var(--p2);color:#fff}.success{background:var(--g);color:#fff}.danger{background:var(--r);color:#fff}.warning{background:var(--o);color:#fff}.light{background:#edf3f8;color:#304155}.stat{background:#fff;border:1px solid var(--b);border-radius:13px;padding:14px}.stat small{color:var(--m);font-size:10px}.stat b{display:block;font-size:23px;margin-top:3px}table{width:100%;min-width:1150px;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--b);font-size:11px;text-align:left}th{background:#f7fafc}.tbl{overflow:auto}.badge{display:inline-block;padding:4px 7px;border-radius:999px;font-size:10px;font-weight:900}.pending{background:#fff1d8;color:#9b5a00}.approved{background:#e9f8ef;color:#1d6f46}.rejected{background:#fdecec;color:#a52e24}.blocked{background:#eee;color:#555}.notice{padding:9px 11px;border-radius:8px;margin-top:9px;font-size:11px;font-weight:700}.ok{background:#e9f8ef;color:#1d6f46}.err{background:#fdecec;color:#a52e24}.info{background:#eef5ff;color:#145da0}.modal{position:fixed;inset:0;background:rgba(15,23,42,.52);display:grid;place-items:center;padding:15px;z-index:20}.modalbox{width:min(700px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:14px;padding:17px}.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.r2{grid-template-columns:1fr}}@media print{.no-print,.side,.top{display:none!important}.section{display:none!important}.section.printable{display:block!important}.main{padding:0}.printtitle{display:block!important}}
+:root{
+  --p:#0b2a47;--p2:#1560b0;--p3:#e8f1fb;
+  --g:#1a7f4b;--g2:#e5f5ec;--r:#c0352b;--r2:#fdeceb;--o:#b45f06;--o2:#fff2dc;--v:#5546b8;--v2:#eeecfb;
+  --bg:#f3f6fa;--card:#fff;--b:#dfe6ee;--b2:#edf1f6;--m:#5c6b7d;--t:#16222f;
+  --rad:14px;--sh:0 1px 2px rgba(11,42,71,.05);--side:252px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,'Noto Sans Bengali','Segoe UI',system-ui,sans-serif;font-size:14px;line-height:1.5;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.015em}
+h2{font-size:16px;font-weight:700}
+h3{font-size:14px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer}
+:focus-visible{outline:3px solid rgba(21,96,176,.4);outline-offset:2px}
+.hidden{display:none!important}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hint{font-size:13px;color:var(--m)}
+
+/* Brand */
+.brandrow{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:11px;background:#f4b942;color:var(--p);display:grid;place-items:center;flex:none}
+.brand{font-size:17px;font-weight:700;line-height:1.2}
+.sub{font-size:12px;opacity:.75}
+
+/* Login */
+.login{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;background:#fff}
+.hero{background:var(--p);color:#fff;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero h2{font-size:38px;line-height:1.15;letter-spacing:-.02em;max-width:12em;text-wrap:balance}
+.hero p{margin-top:16px;max-width:42ch;font-size:16px;color:#b9cbdd}
+.hero .sub{color:#b9cbdd;opacity:1}
+.loginpane{display:grid;place-items:center;padding:32px}
+.box{width:min(380px,100%)}
+.box h1{font-size:28px}
+.box .btn{width:100%;margin-top:22px;min-height:46px}
+.box input{min-height:46px}
+
+/* Shell */
+#adminView{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.side{background:var(--p);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.side .brandrow{padding:0 8px 20px}
+.side button{display:flex;align-items:center;gap:12px;width:100%;min-height:43px;padding:9px 12px;text-align:left;background:transparent;border-radius:10px;font-weight:500;color:#b9cbdd}
+.side button:hover{background:rgba(255,255,255,.08);color:#fff}
+.side button.active{background:#fff;color:var(--p);font-weight:600}
+.side button:focus-visible{outline-color:#f4b942;outline-offset:-3px}
+.side .badge{margin-left:auto;background:#f4b942;color:var(--p)}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--b)}
+.topin{min-height:68px;padding:12px 28px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.hall{font-size:15px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.acct{display:flex;align-items:center;gap:10px;min-width:0}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:500;background:transparent;color:var(--m);min-width:0;overflow-wrap:anywhere}
+button.pill{border:1px solid var(--b);background:#fff;color:var(--t);font-weight:600;flex:none}
+button.pill:hover{background:var(--r2);border-color:#f3c9c6;color:var(--r)}
+.main{padding:26px 28px 48px;max-width:1500px}
+
+/* Sections */
+.section{display:none}.section.active{display:block}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
+.head>div:first-child{flex:1 1 320px;max-width:78ch}
+.head .hint{margin-top:4px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.toolbar>div{min-width:170px}
+.toolbar>div.fit{min-width:0}
+.toolbar>div.wide{width:320px}
+.toolbar label{margin-top:0}
+.card{background:var(--card);border:1px solid var(--b);border-radius:var(--rad);padding:20px;box-shadow:var(--sh)}
+.card.flush{padding:0;overflow:hidden}
+.grid{display:grid;gap:16px}
+.gap{margin-top:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+/* Stats */
+.stat{background:#fff;border:1px solid var(--b);border-radius:var(--rad);padding:18px;box-shadow:var(--sh)}
+.stat small{display:block;color:var(--m);font-size:13px;font-weight:500}
+.stat b{display:block;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.ico{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;margin-bottom:14px;background:var(--p3);color:var(--p2)}
+.ico.am{background:var(--o2);color:var(--o)}.ico.gr{background:var(--g2);color:var(--g)}.ico.vi{background:var(--v2);color:var(--v)}
+.card h3{color:var(--m);font-weight:500}
+.big{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.big.hallname{font-size:23px}
+
+/* Forms */
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:42px;padding:9px 12px;border:1px solid #cbd5e0;border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
+textarea{resize:vertical}
+input::placeholder{color:#6f7d8e}
+input:hover,select:hover,textarea:hover{border-color:#9fb0c2}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p2);box-shadow:0 0 0 3px rgba(21,96,176,.16)}
+input[readonly]{background:#f3f6fa;color:var(--m)}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:10px;font-weight:600;white-space:nowrap;transition:filter .15s}
+.btn:hover{filter:brightness(.93)}
+.primary{background:var(--p2);color:#fff}.success{background:var(--g);color:#fff}.danger{background:var(--r);color:#fff}.warning{background:var(--o);color:#fff}
+.light{background:#fff;color:var(--t);box-shadow:inset 0 0 0 1px #cbd5e0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* Tables */
+.tbl{overflow:auto;max-height:70vh}
+table{width:100%;min-width:960px;border-collapse:separate;border-spacing:0}
+table.w{min-width:1080px}
+.w th,.w td{padding-left:11px;padding-right:11px}
+.w th:first-child,.w td:first-child{padding-left:16px}
+.w th:last-child,.w td:last-child:not([colspan]){position:sticky;right:0;background:#fff;border-left:1px solid var(--b2)}
+.w th:last-child{z-index:2;background:#f8fafc}
+th,td{padding:12px 16px;border-bottom:1px solid var(--b2);font-size:13px;text-align:left;vertical-align:middle;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;z-index:1;background:#f8fafc;border-bottom-color:var(--b);color:var(--m);font-weight:600;white-space:nowrap}
+tbody tr:hover td{background:#f8fbfe}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td[colspan]{padding:52px 16px;text-align:center;font-weight:500;color:var(--m);background:#fff!important}
+td input{min-width:160px;min-height:36px;padding:6px 10px}
+td .btn{min-height:34px;padding:5px 11px;border-radius:8px;font-size:13px;margin:2px 0}
+td .btn.danger{background:var(--r2);color:#a52a21}
+td:last-child:not([colspan]){white-space:nowrap}
+
+/* Status */
+.badge{display:inline-block;min-width:22px;padding:2px 9px;border-radius:999px;font-size:12px;line-height:18px;font-weight:600;text-align:center}
+#studentBody .badge{text-transform:capitalize}
+.pending{background:var(--o2);color:#8a4a05}.approved{background:var(--g2);color:#146239}.rejected{background:var(--r2);color:#a52a21}.blocked{background:#e9edf2;color:#4c5867}
+.notice{padding:11px 14px;border-radius:10px;margin-top:14px;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.ok{background:var(--g2);color:#146239}.err{background:var(--r2);color:#a52a21}.info{background:var(--p3);color:#124f91}
+#currentNotice{margin-top:14px;padding:16px;border-radius:10px;background:var(--bg);color:var(--m);overflow-wrap:anywhere}
+#currentNotice h3{font-size:16px;font-weight:700;color:var(--t);margin-bottom:6px}
+#currentNotice p{font-size:14px!important;white-space:pre-line}
+
+/* Modals */
+.modal{position:fixed;inset:0;background:rgba(9,27,46,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.modalbox{width:min(640px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(9,27,46,.3)}
+.modalbox.sm{width:min(440px,100%)}
+.modalbox h2{font-size:20px}
+
+@media(max-width:1280px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.g3.stack{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+  #adminView{display:block}
+  .side{z-index:11;height:auto;flex-direction:row;overflow-x:auto;padding:8px 12px;gap:4px;scrollbar-width:none}
+  .side .brandrow{display:none}
+  .side button{width:auto;flex:none;white-space:nowrap;gap:8px}
+  .top{position:static}
+  .topin{padding:10px 16px;min-height:60px}
+  .main{padding:20px 16px 40px}
+  .login{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .hero{padding:24px}.hero>div:last-child{display:none}
+  .loginpane{place-items:start center;padding:40px 24px}
+  .g2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  .g3{grid-template-columns:minmax(0,1fr)}
+  .g6{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stat{padding:14px}.stat b{font-size:24px}
+  .head>div:first-child{flex-basis:100%}
+  .toolbar,.toolbar>div,.toolbar>div.wide,.toolbar .btn{width:100%}
+  .w th:last-child{right:auto;z-index:1}.w td:last-child:not([colspan]){position:static}
+  .modalbox{padding:18px}
+  .modalbox .r2{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.printtitle{display:none}
+@media print{
+  .no-print,.side,.top,.modal{display:none!important}
+  body{background:#fff}
+  #adminView{display:block}
+  .section{display:none!important}.section.printable{display:block!important}
+  .main{padding:0;max-width:none}
+  .printtitle{display:block;margin-bottom:16px}
+  .card,.stat{box-shadow:none}
+  .tbl,.card.flush{overflow:visible;max-height:none}
+  table{min-width:0}th{position:static}th,td{padding:7px 9px}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  tr{break-inside:avoid}
+}
 </style></head><body>
-<div id="loginView" class="login"><div class="card box"><h1>Smart Dining Admin</h1><p style="color:var(--m);font-size:12px">Administrator Sign In</p><label>Email</label><input id="aEmail"><label>Password</label><input id="aPass" type="password"><button class="btn primary" style="width:100%;margin-top:12px" onclick="adminLogin()">Login</button><div id="loginMsg"></div></div></div>
-<div id="adminView" class="hidden"><div class="top"><div class="topin"><div><div class="brand">SMART DINING ADMIN</div><div class="sub" id="hallTitle">-</div></div><div><span class="pill" id="adminLabel">Admin</span> <button class="pill" onclick="logout()">Logout</button></div></div></div>
-<div class="layout"><aside class="side no-print"><button class="active" onclick="page('dashboard',this)">Dashboard</button><button onclick="page('approvals',this)">Pending Approvals <span id="pendingBadge" class="badge pending">0</span></button><button onclick="page('students',this)">Students</button><button onclick="page('meals',this)">Meal Monitor</button><button onclick="page('payments',this)">Payments</button><button onclick="page('refunds',this)">Refund Requests <span id="refundBadge" class="badge pending">0</span></button><button onclick="page('reports',this)">Reports / Print</button><button onclick="page('notice',this)">Notice Board</button><button onclick="page('settings',this)">System Settings</button></aside>
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M18 21V3c-2.500 1-4 4-4 7.500 0 2 1.500 3.500 4 3.500"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></symbol>
+<symbol id="i-refund" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H9M8 5 4 9l4 4"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.5h4"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v2.5M12.5 3v2.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 5.600 7L4 9M4 4v5h5M4 13a8 8 0 0 0 14.400 4l1.600-2M20 20v-5h-5"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol>
+</svg>
+<div id="loginView" class="login">
+<div class="hero"><div class="brandrow"><span class="logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span><div><div class="brand">Smart Dining</div><div class="sub">Hall dining management</div></div></div><div><h2>Run the dining hall from one place.</h2><p>Approve students, follow today's meals, and keep payments and refunds in order.</p></div></div>
+<div class="loginpane"><div class="box"><h1>Smart Dining Admin</h1><p class="hint">Administrator Sign In</p><label for="aEmail">Email</label><input id="aEmail" autocomplete="username"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password"><button class="btn primary" onclick="adminLogin()">Login</button><div id="loginMsg" role="status"></div></div></div>
+</div>
+<div id="adminView" class="hidden">
+<aside class="side no-print"><div class="brandrow"><span class="logo"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg></span><div><div class="brand">Smart Dining</div><div class="sub">Admin</div></div></div>
+<button class="active" onclick="page('dashboard',this)"><svg class="i" aria-hidden="true"><use href="#i-dash"/></svg>Dashboard</button>
+<button onclick="page('approvals',this)"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Pending Approvals <span id="pendingBadge" class="badge pending">0</span></button>
+<button onclick="page('students',this)"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Students</button>
+<button onclick="page('meals',this)"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg>Meal Monitor</button>
+<button onclick="page('payments',this)"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg>Payments</button>
+<button onclick="page('refunds',this)"><svg class="i" aria-hidden="true"><use href="#i-refund"/></svg>Refund Requests <span id="refundBadge" class="badge pending">0</span></button>
+<button onclick="page('reports',this)"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg>Reports / Print</button>
+<button onclick="page('notice',this)"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Notice Board</button>
+<button onclick="page('settings',this)"><svg class="i" aria-hidden="true"><use href="#i-set"/></svg>System Settings</button></aside>
+<div>
+<div class="top"><div class="topin"><div class="hall" id="hallTitle">-</div><div class="acct"><span class="pill" id="adminLabel">Admin</span><button class="pill" onclick="logout()"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg>Logout</button></div></div></div>
 <main class="main">
-<section id="dashboard" class="section active"><div class="toolbar no-print"><div><label>Date</label><input type="date" id="dashDate" onchange="loadDashboard()"></div><div><button class="btn light" onclick="loadDashboard()">Refresh</button></div></div><div class="grid g6" style="margin-top:13px"><div class="stat"><small>Students</small><b id="dStu">0</b></div><div class="stat"><small>Pending</small><b id="dPending">0</b></div><div class="stat"><small>Breakfast ON</small><b id="dB">0</b></div><div class="stat"><small>Lunch ON</small><b id="dL">0</b></div><div class="stat"><small>Dinner ON</small><b id="dD">0</b></div><div class="stat"><small>Consumed</small><b id="dC">0</b></div></div><div class="grid g3" style="margin-top:13px"><div class="card"><h3>Paid Meals Value (selected date)</h3><div id="dColl" style="font-size:30px;font-weight:900">৳0</div></div><div class="card"><h3>Active Hall</h3><div id="dHall" style="font-size:23px;font-weight:900">-</div></div><div class="card"><h3>System Status</h3><div class="badge approved">ONLINE</div><p style="font-size:11px;color:var(--m)">Supabase + Auth + Realtime</p></div></div></section>
-<section id="approvals" class="section"><div class="card"><h2>Pending Approvals</h2><p style="font-size:12px;color:var(--m)">Enter the physical RFID UID and save. The RFID assignment automatically approves and activates the student's card.</p><div class="tbl"><table><thead><tr><th>ID</th><th>Name</th><th>Room</th><th>Phone</th><th>Gmail</th><th>RFID UID</th><th>Action</th></tr></thead><tbody id="approvalBody"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></div></section>
-<section id="students" class="section"><div class="card"><div class="toolbar no-print"><div><label>Search</label><input id="search" oninput="renderStudents()" placeholder="ID / name / room / RFID"></div><div style="flex:0;min-width:120px"><button class="btn light" onclick="loadStudents()">Refresh</button></div></div><div class="tbl" style="margin-top:12px"><table><thead><tr><th>ID</th><th>Name</th><th>Room</th><th>Phone</th><th>Email</th><th>Status</th><th>RFID</th><th>Card</th><th>Credit</th><th>Actions</th></tr></thead><tbody id="studentBody"><tr><td colspan="10">Loading...</td></tr></tbody></table></div></div></section>
-<section id="meals" class="section"><div class="card"><div class="toolbar no-print"><div><label>Date</label><input type="date" id="mealDate" onchange="loadMealMonitor()"></div><div><label>Meal</label><select id="mealType" onchange="loadMealMonitor()"><option value="">All</option><option>breakfast</option><option>lunch</option><option>dinner</option></select></div></div><div class="tbl" style="margin-top:12px"><table><thead><tr><th>Student</th><th>Name</th><th>Meal</th><th>Price</th><th>ON</th><th>Paid</th><th>Entry</th><th>Consumed</th><th>Status</th></tr></thead><tbody id="mealBody"><tr><td colspan="9">Loading...</td></tr></tbody></table></div></div></section>
-<section id="refunds" class="section"><div class="card"><div class="toolbar"><div><h2>Refund Requests</h2><p style="font-size:12px;color:var(--m)">Students can no longer send refund requests. They get credit instantly by turning a paid meal OFF before 10:00 PM (Bangladesh time) of the previous day. This list only keeps old requests. Approval adds the price to the student's Credit Balance and resets the meal to OFF/unpaid. Past and same-day meals are not refundable: reject them.</p></div><div style="flex:0;min-width:120px"><button class="btn light" onclick="loadRefunds()">Refresh</button></div></div><div class="tbl"><table><thead><tr><th>Requested</th><th>Student ID</th><th>Meal Date</th><th>Meal</th><th>Amount</th><th>Student Note</th><th>Status</th><th>Admin Note</th><th>Action</th></tr></thead><tbody id="refundBody"><tr><td colspan="9">Loading...</td></tr></tbody></table></div></div></section>
-<section id="payments" class="section"><div class="card"><div class="toolbar no-print"><div><label>Date</label><input type="date" id="paymentDate" onchange="loadPayments()"></div></div><div class="grid g3" style="margin-top:12px"><div class="stat"><small>Transactions</small><b id="pCount">0</b></div><div class="stat"><small>Cash Collection (bKash/Nagad)</small><b id="pTotal">৳0</b></div><div class="stat"><small>Date</small><b id="pDate">-</b></div></div><div class="tbl" style="margin-top:12px"><table><thead><tr><th>Time</th><th>Student</th><th>Cash Paid</th><th>Credit Used</th><th>Method</th><th>Reference</th><th>Status</th></tr></thead><tbody id="paymentBody"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></div></section>
-<section id="reports" class="section printable"><div class="card"><div class="no-print toolbar"><div><label>Date</label><input type="date" id="reportDate" onchange="loadReport()"></div><div><button class="btn primary" onclick="window.print()">Print Report</button></div></div><div class="printtitle" style="display:none"><h1>Smart Dining Daily Report</h1><p id="printHall"></p></div><div id="reportSummary" style="margin-top:13px"></div><div class="tbl" style="margin-top:12px"><table><thead><tr><th>Student ID</th><th>Name</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>Paid</th><th>Consumed</th></tr></thead><tbody id="reportBody"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></div></section>
-<section id="notice" class="section"><div class="grid g3"><div class="card"><h2>Publish Notice</h2><label>Title</label><input id="nTitle"><label>Message</label><textarea id="nBody" rows="7"></textarea><button class="btn primary" style="margin-top:12px" onclick="publishNotice()">Publish Notice</button><div id="nMsg"></div></div><div class="card"><h2>Current Notice</h2><div id="currentNotice">Loading...</div></div></div></section>
-<section id="settings" class="section"><div class="grid g3"><div class="card"><h2>Hall</h2><label>Active Hall Name</label><input id="hallName"><p style="font-size:11px;color:var(--m)">Students do not select a hall; this is the only active hall.</p></div><div class="card"><h2>Meal Prices</h2><label>Breakfast</label><input id="bPrice" type="number" step="0.01"><label>Lunch</label><input id="lPrice" type="number" step="0.01"><label>Dinner</label><input id="dPrice" type="number" step="0.01"></div><div class="card"><h2>Scan Slots</h2><div class="r2"><div><label>Breakfast Start</label><input id="bStart" type="time"></div><div><label>Breakfast End</label><input id="bEnd" type="time"></div><div><label>Lunch Start</label><input id="lStart" type="time"></div><div><label>Lunch End</label><input id="lEnd" type="time"></div><div><label>Dinner Start</label><input id="dStart" type="time"></div><div><label>Dinner End</label><input id="dEnd" type="time"></div></div></div></div><div class="card" style="margin-top:13px"><button class="btn success" onclick="saveSettings()">Save System Settings</button><div id="settingsMsg"></div></div></section>
+<section id="dashboard" class="section active">
+<div class="head"><div><h1>Dashboard</h1><p class="hint">Meals and students for the selected date.</p></div><div class="toolbar no-print"><div><label for="dashDate">Date</label><input type="date" id="dashDate" onchange="loadDashboard()"></div><div class="fit"><button class="btn light" onclick="loadDashboard()"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg>Refresh</button></div></div></div>
+<div class="grid g6">
+<div class="stat"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><small>Students</small><b id="dStu">0</b></div>
+<div class="stat"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><small>Pending</small><b id="dPending">0</b></div>
+<div class="stat"><span class="ico am"><svg class="i" aria-hidden="true"><use href="#i-cup"/></svg></span><small>Breakfast ON</small><b id="dB">0</b></div>
+<div class="stat"><span class="ico am"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></span><small>Lunch ON</small><b id="dL">0</b></div>
+<div class="stat"><span class="ico vi"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></span><small>Dinner ON</small><b id="dD">0</b></div>
+<div class="stat"><span class="ico gr"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><small>Consumed</small><b id="dC">0</b></div></div>
+<div class="grid g3 gap"><div class="card"><h3>Paid Meals Value (selected date)</h3><div id="dColl" class="big">৳0</div></div><div class="card"><h3>Active Hall</h3><div id="dHall" class="big hallname">-</div></div><div class="card"><h3>System Status</h3><div class="badge approved" style="margin-top:10px">ONLINE</div><p class="hint" style="margin-top:8px">Supabase + Auth + Realtime</p></div></div></section>
+<section id="approvals" class="section">
+<div class="head"><div><h1>Pending Approvals</h1><p class="hint">Enter the physical RFID UID and save. The RFID assignment automatically approves and activates the student's card.</p></div></div>
+<div class="card flush"><div class="tbl"><table><thead><tr><th>ID</th><th>Name</th><th>Room</th><th>Phone</th><th>Gmail</th><th>RFID UID</th><th>Action</th></tr></thead><tbody id="approvalBody"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></div></section>
+<section id="students" class="section">
+<div class="head"><div><h1>Students</h1><p class="hint">Edit details, block access or delete an account.</p></div><div class="toolbar no-print"><div class="wide"><label for="search">Search</label><input id="search" oninput="renderStudents()" placeholder="ID / name / room / RFID"></div><div class="fit"><button class="btn light" onclick="loadStudents()"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg>Refresh</button></div></div></div>
+<div class="card flush"><div class="tbl"><table class="w"><thead><tr><th>ID</th><th>Name</th><th>Room</th><th>Phone</th><th>Email</th><th>Status</th><th>RFID</th><th>Card</th><th>Credit</th><th>Actions</th></tr></thead><tbody id="studentBody"><tr><td colspan="10">Loading...</td></tr></tbody></table></div></div></section>
+<section id="meals" class="section">
+<div class="head"><div><h1>Meal Monitor</h1><p class="hint">Meal, payment and scan status for each student.</p></div><div class="toolbar no-print"><div><label for="mealDate">Date</label><input type="date" id="mealDate" onchange="loadMealMonitor()"></div><div><label for="mealType">Meal</label><select id="mealType" onchange="loadMealMonitor()"><option value="">All</option><option>breakfast</option><option>lunch</option><option>dinner</option></select></div></div></div>
+<div class="card flush"><div class="tbl"><table><thead><tr><th>Student</th><th>Name</th><th>Meal</th><th>Price</th><th>ON</th><th>Paid</th><th>Entry</th><th>Consumed</th><th>Status</th></tr></thead><tbody id="mealBody"><tr><td colspan="9">Loading...</td></tr></tbody></table></div></div></section>
+<section id="refunds" class="section">
+<div class="head"><div><h1>Refund Requests</h1><p class="hint">Students can no longer send refund requests. They get credit instantly by turning a paid meal OFF before 10:00 PM (Bangladesh time) of the previous day. This list only keeps old requests. Approval adds the price to the student's Credit Balance and resets the meal to OFF/unpaid. Past and same-day meals are not refundable: reject them.</p></div><div class="toolbar"><div class="fit"><button class="btn light" onclick="loadRefunds()"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg>Refresh</button></div></div></div>
+<div class="card flush"><div class="tbl"><table class="w"><thead><tr><th>Requested</th><th>Student ID</th><th>Meal Date</th><th>Meal</th><th>Amount</th><th>Student Note</th><th>Status</th><th>Admin Note</th><th>Action</th></tr></thead><tbody id="refundBody"><tr><td colspan="9">Loading...</td></tr></tbody></table></div></div></section>
+<section id="payments" class="section">
+<div class="head"><div><h1>Payments</h1><p class="hint">Transactions recorded on the selected date.</p></div><div class="toolbar no-print"><div><label for="paymentDate">Date</label><input type="date" id="paymentDate" onchange="loadPayments()"></div></div></div>
+<div class="grid g3"><div class="stat"><small>Transactions</small><b id="pCount">0</b></div><div class="stat"><small>Cash Collection (bKash/Nagad)</small><b id="pTotal">৳0</b></div><div class="stat"><small>Date</small><b id="pDate">-</b></div></div>
+<div class="card flush gap"><div class="tbl"><table><thead><tr><th>Time</th><th>Student</th><th>Cash Paid</th><th>Credit Used</th><th>Method</th><th>Reference</th><th>Status</th></tr></thead><tbody id="paymentBody"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></div></section>
+<section id="reports" class="section printable">
+<div class="head no-print"><div><h1>Reports / Print</h1><p class="hint">Daily meal report for the selected date.</p></div><div class="toolbar"><div><label for="reportDate">Date</label><input type="date" id="reportDate" onchange="loadReport()"></div><div class="fit"><button class="btn primary" onclick="window.print()"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg>Print Report</button></div></div></div>
+<div class="printtitle"><h1>Smart Dining Daily Report</h1><p id="printHall"></p></div><div id="reportSummary"></div>
+<div class="card flush gap"><div class="tbl"><table><thead><tr><th>Student ID</th><th>Name</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>Paid</th><th>Consumed</th></tr></thead><tbody id="reportBody"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></div></section>
+<section id="notice" class="section">
+<div class="head"><div><h1>Notice Board</h1><p class="hint">Publishing a new notice replaces the current one.</p></div></div>
+<div class="grid g2" style="align-items:start"><div class="card"><h2>Publish Notice</h2><label for="nTitle">Title</label><input id="nTitle"><label for="nBody">Message</label><textarea id="nBody" rows="7"></textarea><div class="actions"><button class="btn primary" onclick="publishNotice()">Publish Notice</button></div><div id="nMsg" role="status"></div></div><div class="card"><h2>Current Notice</h2><div id="currentNotice">Loading...</div></div></div></section>
+<section id="settings" class="section">
+<div class="head"><div><h1>System Settings</h1><p class="hint">Hall name, meal prices and scan times.</p></div></div>
+<div class="grid g3 stack"><div class="card"><h2>Hall</h2><label for="hallName">Active Hall Name</label><input id="hallName"><p class="hint" style="margin-top:10px">Students do not select a hall; this is the only active hall.</p></div><div class="card"><h2>Meal Prices</h2><label for="bPrice">Breakfast</label><input id="bPrice" type="number" step="0.01"><label for="lPrice">Lunch</label><input id="lPrice" type="number" step="0.01"><label for="dPrice">Dinner</label><input id="dPrice" type="number" step="0.01"></div><div class="card"><h2>Scan Slots</h2><div class="r2"><div><label for="bStart">Breakfast Start</label><input id="bStart" type="time"></div><div><label for="bEnd">Breakfast End</label><input id="bEnd" type="time"></div><div><label for="lStart">Lunch Start</label><input id="lStart" type="time"></div><div><label for="lEnd">Lunch End</label><input id="lEnd" type="time"></div><div><label for="dStart">Dinner Start</label><input id="dStart" type="time"></div><div><label for="dEnd">Dinner End</label><input id="dEnd" type="time"></div></div></div></div>
+<div class="actions"><button class="btn success" onclick="saveSettings()">Save System Settings</button></div><div id="settingsMsg" role="status"></div></section>
 </main></div></div>
-<div id="editModal" class="modal hidden"><div class="modalbox"><h2>Edit Student</h2><div class="r2"><div><label>Student ID</label><input id="eId" readonly></div><div><label>Room</label><input id="eRoom"></div><div><label>Name</label><input id="eName"></div><div><label>Phone</label><input id="ePhone"></div><div><label>Approval</label><select id="eStatus"><option>pending</option><option>approved</option><option>rejected</option></select></div><div><label>Blocked</label><select id="eBlocked"><option value="false">No</option><option value="true">Yes</option></select></div><div><label>RFID UID</label><input id="eRfid"></div><div><label>Card</label><select id="eCard"><option>Inactive</option><option>Active</option><option>Lost</option><option>Blocked</option></select></div></div><label>Email</label><input id="eEmail" readonly><div style="display:flex;gap:8px;margin-top:12px"><button class="btn success" onclick="saveEdit()">Save</button><button class="btn light" onclick="hide('editModal')">Cancel</button></div><div id="eMsg"></div></div></div>
-<div id="approveModal" class="modal hidden"><div class="modalbox"><h2>Save RFID & Approve</h2><p id="apStudent" style="font-weight:800"></p><label>RFID UID</label><input id="apRfid" placeholder="A3 7F 21 9C"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn success" onclick="approveWithRfid()">Save & Approve</button><button class="btn light" onclick="hide('approveModal')">Cancel</button></div><div id="apMsg"></div></div></div>
+<div id="editModal" class="modal hidden"><div class="modalbox" role="dialog" aria-modal="true" aria-label="Edit Student"><h2>Edit Student</h2><div class="r2"><div><label for="eId">Student ID</label><input id="eId" readonly></div><div><label for="eRoom">Room</label><input id="eRoom"></div><div><label for="eName">Name</label><input id="eName"></div><div><label for="ePhone">Phone</label><input id="ePhone"></div><div><label for="eStatus">Approval</label><select id="eStatus"><option>pending</option><option>approved</option><option>rejected</option></select></div><div><label for="eBlocked">Blocked</label><select id="eBlocked"><option value="false">No</option><option value="true">Yes</option></select></div><div><label for="eRfid">RFID UID</label><input id="eRfid"></div><div><label for="eCard">Card</label><select id="eCard"><option>Inactive</option><option>Active</option><option>Lost</option><option>Blocked</option></select></div></div><label for="eEmail">Email</label><input id="eEmail" readonly><div class="actions"><button class="btn success" onclick="saveEdit()">Save</button><button class="btn light" onclick="hide('editModal')">Cancel</button></div><div id="eMsg" role="status"></div></div></div>
+<div id="approveModal" class="modal hidden"><div class="modalbox sm" role="dialog" aria-modal="true" aria-label="Save RFID and Approve"><h2>Save RFID &amp; Approve</h2><p id="apStudent" class="hint" style="margin-top:4px"></p><label for="apRfid">RFID UID</label><input id="apRfid" placeholder="A3 7F 21 9C"><div class="actions"><button class="btn success" onclick="approveWithRfid()">Save &amp; Approve</button><button class="btn light" onclick="hide('approveModal')">Cancel</button></div><div id="apMsg" role="status"></div></div></div>
 <script type="module">
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from "./supabase-config.js";
 const sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});let rows=[],editId=null,approveId=null,ch=null;const $=id=>document.getElementById(id),show=id=>$(id).classList.remove('hidden'),hide=id=>$(id).classList.add('hidden'),money=n=>'৳'+Number(n||0).toFixed(2),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');const today=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const o=Object.fromEntries(p.map(x=>[x.type,x.value]));return `${o.year}-${o.month}-${o.day}`};const note=(id,c,t)=>$(id).innerHTML=`<div class="notice ${c}">${t}</div>`;
